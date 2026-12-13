@@ -17,3 +17,9 @@ Update for a new year: download that year's TXT files into `raw/<year>/`, then r
 
 Coastline: Natural Earth (public domain). Tide data: Danish Meteorological Institute (DMI).
 Tide tables show the astronomical tide only; wind and air pressure can change the real water level a lot.
+
+## Copyright
+
+© 2026 Evanes32. All rights reserved. The source code is published for viewing only;
+no licence is granted to copy, modify or redistribute it.
+Tide data © Danish Meteorological Institute (DMI). Coastline: Natural Earth (public domain).
