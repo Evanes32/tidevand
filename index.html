@@ -3,13 +3,13 @@
 <meta name="claude:search" content="A phone-friendly tide table for about 100 Danish ports using DMI predictions. Pick a place on a map of Denmark or from a list, choose a date from a calendar, and see a large tide curve with daylight shading, the current water level, next high and low water, and daylight windows for swimming, oyster picking and tidal flat walks. A seven-day list shows highs, lows and spring or neap tides. Similar to a tide chart or tidal almanac app.">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 /* VOICE everyday, outdoor family tool
    IDEA a harbour tide board: big times, the sea itself as the chart
    PICTURE the day's tide curve as a filled body of water, night shaded, "now" marked; a map of Denmark to pick places
    COLOUR white ground, North Sea blue dominant, sand support, lifebuoy orange accent
-   TYPE Barlow Condensed (harbour signage) + Barlow
+   TYPE Barlow Semi Condensed (harbour signage) + Barlow
    LAYOUT title+place, favourites, date bar, full-width sea curve, now + activity cards, 7-day list; phone stacks in same order */
 :root{color-scheme:light dark;--bg:light-dark(#ffffff,#06141d);--ink:light-dark(#0a2230,#e6f1f6);--mute:light-dark(#4d6573,#93aebb);--sea:light-dark(#0e4d6e,#2f8db8);--sea2:light-dark(#7fb8cf,#0f3a52);--sand:light-dark(#efe2bd,#2c2717);--land:light-dark(#efe7d2,#1c2a22);--water:light-dark(#e6f0f5,#081c27);--night:light-dark(#0a223014,#00000055);--line:light-dark(#d5e0e6,#1d3443);--card:light-dark(#f3f7f9,#0b1f2b);--acc:#ff5a1f}
 :root[data-theme=light]{color-scheme:light}
@@ -21,7 +21,7 @@
 body{background:var(--bg);color:var(--ink);font:16px/1.5 Barlow,system-ui,sans-serif;margin:0;overflow-x:clip}
 .band{padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
 .wrap{max-width:1240px;margin:0 auto}
-h1,h2,.big{font-family:"Barlow Condensed",sans-serif;letter-spacing:-.01em;line-height:1.05;margin:0}
+h1,h2,.big{font-family:"Barlow Semi Condensed",sans-serif;letter-spacing:-.01em;line-height:1.05;margin:0}
 h1{font-size:clamp(34px,6vw,48px);font-weight:700}
 h2{font-size:26px;font-weight:600;margin-bottom:12px}
 header{padding-block:20px 8px;display:flex;flex-wrap:wrap;gap:12px 24px;align-items:end;justify-content:space-between}
@@ -56,7 +56,7 @@ header{padding-block:20px 8px;display:flex;flex-wrap:wrap;gap:12px 24px;align-it
 .fig>svg{position:absolute;inset:0;width:100%;height:100%}
 .fig text{font:13px Barlow,sans-serif;fill:var(--ink);paint-order:stroke;stroke:var(--bg);stroke-width:4px}
 .daybar{display:flex;justify-content:space-between;align-items:center;gap:10px 16px;flex-wrap:wrap;margin-top:16px}
-.daybar b{font:600 22px "Barlow Condensed",sans-serif}
+.daybar b{font:600 22px "Barlow Semi Condensed",sans-serif}
 .nav{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
 input[type=date]{font:600 16px Barlow,sans-serif;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:999px;padding:8px 14px;min-height:44px}
 .grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:16px;padding-block:20px}
@@ -65,11 +65,11 @@ input[type=date]{font:600 16px Barlow,sans-serif;color:var(--ink);background:var
 .now p{margin:2px 0}
 .next{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px;border-top:1px solid #ffffff40;padding-top:12px}
 .next small{display:block;opacity:.8}
-.next span{font:600 28px "Barlow Condensed",sans-serif;white-space:nowrap}
+.next span{font:600 28px "Barlow Semi Condensed",sans-serif;white-space:nowrap}
 .acts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
 .act{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px}
-.act h3{margin:6px 0 4px;font:600 21px "Barlow Condensed",sans-serif}
-.act .win{font:600 24px "Barlow Condensed",sans-serif}
+.act h3{margin:6px 0 4px;font:600 21px "Barlow Semi Condensed",sans-serif}
+.act .win{font:600 24px "Barlow Semi Condensed",sans-serif}
 .act p{margin:4px 0 0;color:var(--mute);font-size:15px}
 .tag{display:inline-block;font-size:13px;font-weight:600;padding:2px 8px;border-radius:6px;background:var(--sand);color:var(--ink)}
 .tag.hot{background:var(--acc);color:#fff}
@@ -91,23 +91,24 @@ td.lo{color:var(--sea)}
 
 <div class="band"><div class="wrap">
 <header>
-  <div><h1 id="title">Tidevand</h1><p class="sub" id="portline">Loading DMI tide tables…</p></div>
+  <div><h1 id="title">Tidevand</h1><p class="sub" id="portline" data-t="loading"></p></div>
   <div class="chips">
-    <button class="chip" id="theme" title="Switch between automatic, light and dark">◐ Auto</button>
-    <button class="chip star" id="star" aria-pressed="false">☆ Save</button>
-    <button class="chip main" id="open" aria-expanded="false">Change place</button>
+    <button class="chip" id="lang" data-ta="langLabel">English</button>
+    <button class="chip" id="theme" data-tt="themeTitle">◐ Auto</button>
+    <button class="chip star" id="star" aria-pressed="false"></button>
+    <button class="chip main" id="open" aria-expanded="false"></button>
   </div>
 </header>
-<div class="chips" id="favs" role="group" aria-label="Favourite places"></div>
+<div class="chips" id="favs" role="group" data-ta="favsLabel"></div>
 
 <section class="picker" id="picker" hidden>
   <div>
     <div class="map" id="map"></div>
-    <p class="hint">Drag to move. Zoom with + and −, the mouse wheel or two fingers. Tap a dot to choose it.</p>
-    <div class="legend"><span><i style="background:var(--acc)"></i>Big tide, over 1 m</span><span><i style="background:var(--sea)"></i>40 cm to 1 m</span><span><i style="background:var(--sea2)"></i>Under 40 cm</span></div>
+    <p class="hint" data-t="hint"></p>
+    <div class="legend"><span><i style="background:var(--acc)"></i><span data-t="legBig"></span></span><span><i style="background:var(--sea)"></i><span data-t="legMid"></span></span><span><i style="background:var(--sea2)"></i><span data-t="legSmall"></span></span></div>
   </div>
   <div class="list">
-    <input id="search" type="search" placeholder="Search places, e.g. Mandø" aria-label="Search places" autocomplete="off">
+    <input id="search" type="search" data-tp="search" data-ta="searchLabel" autocomplete="off">
     <div class="places" id="places"></div>
   </div>
 </section>
@@ -115,14 +116,14 @@ td.lo{color:var(--sea)}
 <div class="daybar">
   <b id="dayname"></b>
   <div class="nav">
-    <button class="chip" id="prev" aria-label="Previous day">←</button>
-    <input type="date" id="date" aria-label="Pick a date">
-    <button class="chip" id="next" aria-label="Next day">→</button>
-    <button class="chip" id="today">Today</button>
-    <button class="chip" id="weekend">Weekend</button>
+    <button class="chip" id="prev" data-ta="prevDay">←</button>
+    <input type="date" id="date" data-ta="pickDate">
+    <button class="chip" id="next" data-ta="nextDay">→</button>
+    <button class="chip" id="today" data-t="today"></button>
+    <button class="chip" id="weekend" data-t="weekend"></button>
   </div>
 </div>
-<div class="fig" id="fig"><svg id="svg" role="img" aria-label="Tide curve for the selected day"></svg></div>
+<div class="fig" id="fig"><svg id="svg" role="img" data-ta="figLabel"></svg></div>
 
 <div class="grid">
   <div class="now" id="now"></div>
@@ -132,10 +133,10 @@ td.lo{color:var(--sea)}
 <section class="week">
   <h2 id="weektitle">Next 7 days</h2>
   <div class="scroll"><table>
-    <thead><tr><th>Day</th><th class="hide-s">Daylight</th><th>Low water</th><th>High water</th><th>Tide</th></tr></thead>
+    <thead><tr><th data-t="thDay"></th><th class="hide-s" data-t="thDaylight"></th><th data-t="thLow"></th><th data-t="thHigh"></th><th data-t="thTide"></th></tr></thead>
     <tbody id="week"></tbody>
   </table></div>
-  <p class="explain"><b>Spring</b> tide: the biggest tides of the month, a day or two after full and new moon. Highs are higher and lows are lower, so the most seabed (and oysters) is uncovered, but the water also comes back fastest. <b>Neap</b> tide: the smallest tides, around half moon. It has nothing to do with the season.</p>
+  <p class="explain" data-th="explain"></p>
 </section>
 <p class="note" id="note"></p>
 </div></div>
@@ -143,6 +144,57 @@ td.lo{color:var(--sea)}
 <script>
 {
 const H=36e5,$=id=>document.getElementById(id);
+// All visible text, in Danish and English. {0}, {1} are filled in by t().
+const TEXT={
+ da:{loading:'Henter DMI’s tidevandstabeller…',loadingShort:'Henter…',loadFail:'Kunne ikke hente stedet. Prøv igen.',loadAllFail:'Kunne ikke hente DMI’s tidevandstabeller.',
+  langLabel:'Switch to English',langBtn:'English',themeTitle:'Skift mellem automatisk, lys og mørk',themeAuto:'◐ Auto',themeLight:'☀ Lys',themeDark:'☾ Mørk',
+  save:'☆ Gem',saved:'★ Gemt',saveTitle:'Tilføj stedet til dine favoritknapper',unsaveTitle:'Fjern stedet fra dine favoritknapper',change:'Skift sted',close:'Luk',favsLabel:'Favoritsteder',
+  hint:'Træk for at flytte. Zoom med + og −, musehjulet eller to fingre. Tryk på en prik for at vælge den.',legBig:'Stort tidevand, over 1 m',legMid:'40 cm til 1 m',legSmall:'Under 40 cm',
+  search:'Søg efter sted, fx Mandø',searchLabel:'Søg efter sted',noMatch:'Intet sted passer.',listRange:'tidevand {0} cm',dotTitle:'{0}, tidevandsforskel {1} cm',zoomIn:'Zoom ind',zoomOut:'Zoom ud',wadden:'Vadehavet',allDK:'Hele Danmark',
+  prevDay:'Forrige dag',nextDay:'Næste dag',pickDate:'Vælg en dato',today:'I dag',weekend:'Weekend',todayPrefix:'I dag, ',figLabel:'Tidevandskurve for den valgte dag',
+  next7:'De næste 7 dage',from7:'7 dage fra {0}',thDay:'Dag',thDaylight:'Dagslys',thLow:'Lavvande',thHigh:'Højvande',thTide:'Tidevand',spring:'Springflod',neap:'Nipflod',noDataRow:'Ingen data',
+  explain:'<b>Springflod</b>: månedens største tidevand, en dag eller to efter fuldmåne og nymåne. Højvandet er højere og lavvandet lavere, så mest havbund (og flest østers) kommer frem, men vandet kommer også hurtigst tilbage. <b>Nipflod</b>: det mindste tidevand, omkring halvmåne. Det har intet med årstiden at gøre.',
+  portline:'{0}. Typisk tidevandsforskel {1} cm',portSmall:', så vinden betyder mere end tidevandet her.',
+  noteLAT:'Højder i cm over kortnul (laveste astronomiske tidevand), som i DMI’s tabeller for vestkysten. Den stiplede linje er middelvandstand. ',
+  noteMSL:'Højder i cm over eller under middelvandstand (den stiplede linje), som i DMI’s tabeller. ',
+  noteRest:'Tiderne er inklusive sommertid. Tiderne for solopgang og solnedgang er omtrentlige (±10 min). Vind og lufttryk kan ændre vandstanden med en meter eller mere under storm, så tabellen viser kun den forventede vandstand. Aktivitetsvinduerne er tommelfingerregler. I Vadehavet bør du kun gå ud på vaden med en lokal guide eller ad afmærkede ruter, og tjek vindudsigten først. Kilde: DMI’s tidevandstabeller, station {0}.',
+  noData:'Ingen DMI-data for denne dato',high:'Højvande',low:'Lavvande',rightNow:'Lige nu i {0}',covers:'DMI’s tabel dækker {0} til {1}.',rising:'↑ Stigende',falling:'↓ Faldende',nextHigh:'Næste højvande',nextLow:'Næste lavvande',
+  noDataTitle:'Ingen tidevandsdata for denne dato',noDataText:'Vælg en dato inden for DMI’s tabel.',noneDaylight:'Ingen i dagslys',
+  swim:'Vinterbadning',oyster:'Østersplukning',shore:'Strandtur',flat:'Tur på vaden',anyDaylight:'Når som helst i dagslys',smallTag:'Lille tidevand',notTide:'Uafhængigt af tidevandet',
+  swimSmall:'Tidevandet er kun få centimeter her. Tjek vinden i stedet: pålandsvind hæver vandet, fralandsvind sænker det.',oysterSmall:'Østers, du kan gå ud til, findes mest i Vadehavet og Limfjorden.',shoreSmall:'Tidevandet afskærer ikke din vej her, men det kan kraftig vind.',
+  deep:'Dybt vand',dark:'Mørkt',swimText:'Omkring højvande skal du gå kortere ud, og strømmen er svagest.',extra:'Ekstra lavt: springflod',lowTag:'Lavvande',
+  oysterText:'Start ca. 2 timer før lavvande. Ved springflod kommer flest østersbanker frem.',turnBack:'Vend om i tide',backBy:'Vær tilbage på land senest kl. {0}.',getsDark:' Så bliver det mørkt.',waterBack:' Vandet kommer hurtigere tilbage, end du kan gå.',noSafe:'Intet sikkert tidsrum i dagslys denne dag.',
+  regions:{'Jutland west coast':'Jyllands vestkyst','Limfjord':'Limfjorden','Jutland east coast':'Jyllands østkyst','Funen':'Fyn','Zealand and islands':'Sjælland og øerne','Bornholm':'Bornholm'}},
+ en:{loading:'Loading DMI tide tables…',loadingShort:'Loading…',loadFail:'Could not load this place. Try again.',loadAllFail:'Could not load the DMI tide tables.',
+  langLabel:'Skift til dansk',langBtn:'Dansk',themeTitle:'Switch between automatic, light and dark',themeAuto:'◐ Auto',themeLight:'☀ Light',themeDark:'☾ Dark',
+  save:'☆ Save',saved:'★ Saved',saveTitle:'Add this place to your favourite buttons',unsaveTitle:'Remove from your favourite buttons',change:'Change place',close:'Close',favsLabel:'Favourite places',
+  hint:'Drag to move. Zoom with + and −, the mouse wheel or two fingers. Tap a dot to choose it.',legBig:'Big tide, over 1 m',legMid:'40 cm to 1 m',legSmall:'Under 40 cm',
+  search:'Search places, e.g. Mandø',searchLabel:'Search places',noMatch:'No place matches.',listRange:'tide {0} cm',dotTitle:'{0}, tide range {1} cm',zoomIn:'Zoom in',zoomOut:'Zoom out',wadden:'Wadden Sea',allDK:'All Denmark',
+  prevDay:'Previous day',nextDay:'Next day',pickDate:'Pick a date',today:'Today',weekend:'Weekend',todayPrefix:'Today, ',figLabel:'Tide curve for the selected day',
+  next7:'Next 7 days',from7:'7 days from {0}',thDay:'Day',thDaylight:'Daylight',thLow:'Low water',thHigh:'High water',thTide:'Tide',spring:'Spring',neap:'Neap',noDataRow:'No data',
+  explain:'<b>Spring</b> tide: the biggest tides of the month, a day or two after full and new moon. Highs are higher and lows are lower, so the most seabed (and oysters) is uncovered, but the water also comes back fastest. <b>Neap</b> tide: the smallest tides, around half moon. It has nothing to do with the season.',
+  portline:'{0}. Typical tide range {1} cm',portSmall:', so wind matters more than tide here.',
+  noteLAT:'Heights in cm above chart datum (lowest astronomical tide), as in DMI’s west coast tables. The dashed line is mean sea level. ',
+  noteMSL:'Heights in cm above or below mean sea level (the dashed line), as in DMI’s tables. ',
+  noteRest:'Times include summer time. Daylight times are approximate (±10 min). Wind and air pressure can move the water level by a metre or more in a storm, so the table shows the expected level only. Activity windows are rules of thumb. On the Wadden Sea, only walk out on the flats with a local guide or on marked routes, and check the wind forecast first. Source: DMI tide tables, station {0}.',
+  noData:'No DMI data for this date',high:'High',low:'Low',rightNow:'Right now in {0}',covers:'DMI’s table covers {0} to {1}.',rising:'↑ Rising',falling:'↓ Falling',nextHigh:'Next high',nextLow:'Next low',
+  noDataTitle:'No tide data for this date',noDataText:'Pick a date inside the DMI table.',noneDaylight:'None in daylight',
+  swim:'Winter swim',oyster:'Oyster picking',shore:'Shore walk',flat:'Tidal flat walk',anyDaylight:'Any time in daylight',smallTag:'Small tide',notTide:'Not tide dependent',
+  swimSmall:'The tide here is only a few centimetres. Check the wind instead: onshore wind raises the water, offshore wind lowers it.',oysterSmall:'Oysters you can walk out to are mainly on the Wadden Sea and in the Limfjord.',shoreSmall:'The tide won’t cut off your path here, but strong wind can.',
+  deep:'Deep water',dark:'Dark',swimText:'Around high water you need to walk out less, and the current is weakest.',extra:'Extra low: spring tide',lowTag:'Low water',
+  oysterText:'Start about 2 hours before low water. Spring tides uncover the most beds.',turnBack:'Turn back in time',backBy:'Be back on shore by {0}.',getsDark:' It gets dark then.',waterBack:' The water comes back faster than you can walk.',noSafe:'No safe daylight window this day.',
+  regions:{}}};
+let lang='da';try{const l=localStorage.getItem('tide-lang');if(l==='en'||l==='da')lang=l}catch(e){}
+const t=(k,...a)=>(TEXT[lang][k]??TEXT.en[k]).replace(/\{(\d)\}/g,(_,i)=>a[i]);
+const region=r=>TEXT[lang].regions[r]||r;
+function applyStatic(){
+  document.documentElement.lang=lang;
+  document.querySelectorAll('[data-t]').forEach(e=>e.textContent=t(e.dataset.t));
+  document.querySelectorAll('[data-th]').forEach(e=>e.innerHTML=t(e.dataset.th));
+  document.querySelectorAll('[data-ta]').forEach(e=>e.setAttribute('aria-label',t(e.dataset.ta)));
+  document.querySelectorAll('[data-tp]').forEach(e=>e.placeholder=t(e.dataset.tp));
+  document.querySelectorAll('[data-tt]').forEach(e=>e.title=t(e.dataset.tt));
+  $('lang').textContent=t('langBtn');$('open').textContent=$('picker').hidden?t('change'):t('close')}
 const DEFAULT_FAVS=['mando','esbjerg','havneby','aarhus'];
 let INDEX=[],MAP=null,port=null,day=startOfDay(new Date()),weekStart=day,favs=DEFAULT_FAVS;
 const cache={};
@@ -152,7 +204,7 @@ function startOfDay(d){return new Date(d.getFullYear(),d.getMonth(),d.getDate())
 function addDays(d,n){return new Date(d.getFullYear(),d.getMonth(),d.getDate()+n)}
 const iso=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
 const fmt=ms=>new Date(ms).toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'});
-const dname=(d,o)=>d.toLocaleDateString('en-GB',o||{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+const dname=(d,o)=>{const s=d.toLocaleDateString(lang==='da'?'da-DK':'en-GB',o||{weekday:'long',day:'numeric',month:'long',year:'numeric'});return s.charAt(0).toUpperCase()+s.slice(1)};
 const short=d=>dname(d,{day:'numeric',month:'short',year:'numeric'});
 const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const cm=h=>(port.datum==='MSL'&&h>0?'+':'')+Math.round(h).toString().replace('-','−')+' cm';
@@ -181,14 +233,14 @@ async function getStation(id){
     ext:d.ext.map((e,i,arr)=>({t:e[0]*6e4,h:e[1],hi:e[1]>(arr[i-1]||arr[i+1])[1]}))}}
 
 async function choose(id){
-  $('portline').textContent='Loading…';
-  try{port=await getStation(id)}catch(e){$('portline').textContent='Could not load this place. Try again.';return}
+  $('portline').textContent=t('loadingShort');
+  try{port=await getStation(id)}catch(e){$('portline').textContent=t('loadFail');return}
   try{localStorage.setItem('tide-port',id)}catch(e){}
   render()}
 
 async function start(){
   try{[INDEX,MAP]=await Promise.all([fetch('data/stations.json').then(r=>r.json()),fetch('data/map.json').then(r=>r.json())])}
-  catch(e){$('portline').textContent='Could not load the DMI tide tables.';return}
+  catch(e){$('portline').textContent=t('loadAllFail');return}
   favs=favs.filter(f=>INDEX.some(s=>s.id===f));
   let id='mando';try{const s=localStorage.getItem('tide-port');if(INDEX.some(x=>x.id===s))id=s}catch(e){}
   drawMap();listPlaces();choose(id)}
@@ -199,9 +251,9 @@ let view=null,dragged=0;
 const P=s=>[(s.lon-MAP.west)*MAP.kx,(MAP.north-s.lat)*MAP.ky];
 function drawMap(){
   $('map').innerHTML=`<svg id="msvg" preserveAspectRatio="xMidYMid meet"><path id="land" d="${MAP.d}" fill="var(--land)" stroke="color-mix(in srgb,var(--ink) 25%,transparent)"/><g id="mdots"></g><g id="mapsel"></g></svg>
-   <div class="mapbtns"><button class="chip" data-zoom="0.6" aria-label="Zoom in">+</button><button class="chip" data-zoom="1.6" aria-label="Zoom out">−</button></div>
-   <div class="presets"><button class="chip" data-preset="wadden">Wadden Sea</button><button class="chip" data-preset="all">All Denmark</button></div>`;
-  view={x:0,y:0,w:MAP.w};markMap()}
+   <div class="mapbtns"><button class="chip" data-zoom="0.6" data-ta="zoomIn">+</button><button class="chip" data-zoom="1.6" data-ta="zoomOut">−</button></div>
+   <div class="presets"><button class="chip" data-preset="wadden" data-t="wadden"></button><button class="chip" data-preset="all" data-t="allDK"></button></div>`;
+  view={x:0,y:0,w:MAP.w};applyStatic();markMap()}
 function markMap(){
   if(!view||!$('msvg'))return;
   view.w=Math.min(MAP.w,Math.max(MAP.w/10,view.w));const vh=view.w*MAP.h/MAP.w;
@@ -209,12 +261,12 @@ function markMap(){
   const px=view.w/($('map').clientWidth||600);  // map units per screen pixel
   $('msvg').setAttribute('viewBox',`${view.x} ${view.y} ${view.w} ${vh}`);$('land').setAttribute('stroke-width',px);
   const labels=view.w<MAP.w*0.45,inView=s=>{const[x,y]=P(s);return x>view.x-20*px&&x<view.x+view.w+20*px&&y>view.y-20*px&&y<view.y+vh+20*px};
-  let g='',t='';
+  let g='',lbl='';
   for(const s of [...INDEX].sort((a,b)=>a.range-b.range)){if(!inView(s))continue;const[x,y]=P(s),r=(4+Math.min(s.range,180)/30)*px;
-    g+=`<circle data-id="${esc(s.id)}" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${r.toFixed(2)}" fill="${tone(s.range)}" stroke="var(--bg)" stroke-width="${1.5*px}"><title>${esc(s.name)}, tide range ${s.range} cm</title></circle>`;
-    if(labels&&(!port||s.id!==port.id))t+=`<text x="${x+r+3*px}" y="${y+4*px}" font-size="${12*px}" stroke-width="${3*px}">${esc(s.name)}</text>`}
+    g+=`<circle data-id="${esc(s.id)}" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${r.toFixed(2)}" fill="${tone(s.range)}" stroke="var(--bg)" stroke-width="${1.5*px}"><title>${esc(t('dotTitle',s.name,s.range))}</title></circle>`;
+    if(labels&&(!port||s.id!==port.id))lbl+=`<text x="${x+r+3*px}" y="${y+4*px}" font-size="${12*px}" stroke-width="${3*px}">${esc(s.name)}</text>`}
   let sel='';if(port){const[x,y]=P(port);sel=`<circle cx="${x}" cy="${y}" r="${13*px}" fill="none" stroke="var(--ink)" stroke-width="${2.5*px}"/><text x="${x+17*px}" y="${y+5*px}" font-size="${15*px}" stroke-width="${4*px}">${esc(port.name)}</text>`}
-  $('mdots').innerHTML=g+t;$('mapsel').innerHTML=sel}
+  $('mdots').innerHTML=g+lbl;$('mapsel').innerHTML=sel}
 function zoomAt(mx,my,f){view.x=mx-(mx-view.x)*f;view.y=my-(my-view.y)*f;view.w*=f;markMap()}
 function toMap(cx,cy){const b=$('map').getBoundingClientRect();return[view.x+(cx-b.left)/b.width*view.w,view.y+(cy-b.top)/b.height*view.w*MAP.h/MAP.w]}
 {
@@ -234,29 +286,28 @@ function toMap(cx,cy){const b=$('map').getBoundingClientRect();return[view.x+(cx
 }
 function listPlaces(){
   const q=$('search').value.trim().toLowerCase(),groups={};
-  for(const s of INDEX)if(!q||s.name.toLowerCase().includes(q)||s.region.toLowerCase().includes(q))(groups[s.region]=groups[s.region]||[]).push(s);
+  for(const s of INDEX)if(!q||s.name.toLowerCase().includes(q)||s.region.toLowerCase().includes(q)||region(s.region).toLowerCase().includes(q))(groups[s.region]=groups[s.region]||[]).push(s);
   const order=['Jutland west coast','Limfjord','Jutland east coast','Funen','Zealand and islands','Bornholm'];
-  const html=Object.keys(groups).sort((a,b)=>order.indexOf(a)-order.indexOf(b)).map(r=>`<h4>${esc(r)}</h4>`+groups[r].sort((a,b)=>a.name.localeCompare(b.name,'da')).map(s=>
-    `<button data-id="${esc(s.id)}" aria-current="${port&&port.id===s.id}"><span>${esc(s.name)}</span><small>tide ${s.range} cm</small></button>`).join('')).join('');
-  $('places').innerHTML=html||'<p style="padding:12px;margin:0">No place matches.</p>'}
-function togglePicker(open){$('picker').hidden=!open;$('open').setAttribute('aria-expanded',open);$('open').textContent=open?'Close':'Change place';if(open){listPlaces();markMap()}}
+  const html=Object.keys(groups).sort((a,b)=>order.indexOf(a)-order.indexOf(b)).map(r=>`<h4>${esc(region(r))}</h4>`+groups[r].sort((a,b)=>a.name.localeCompare(b.name,'da')).map(s=>
+    `<button data-id="${esc(s.id)}" aria-current="${port&&port.id===s.id}"><span>${esc(s.name)}</span><small>${esc(t('listRange',s.range))}</small></button>`).join('')).join('');
+  $('places').innerHTML=html||`<p style="padding:12px;margin:0">${t('noMatch')}</p>`}
+function togglePicker(open){$('picker').hidden=!open;$('open').setAttribute('aria-expanded',open);$('open').textContent=open?t('close'):t('change');if(open){listPlaces();markMap()}}
 
 // ---------- main view ----------
 function renderHead(){
   const s=INDEX.find(x=>x.id===port.id);
   $('title').textContent=port.name;
-  $('portline').textContent=`${s.region}. Typical tide range ${s.range} cm`+(s.range<40?', so wind matters more than tide here.':'.');
-  const isFav=favs.includes(port.id);$('star').setAttribute('aria-pressed',isFav);$('star').textContent=isFav?'★ Saved':'☆ Save';
-  $('star').title=isFav?'Remove from your favourite buttons':'Add this place to your favourite buttons';
+  $('portline').textContent=t('portline',region(s.region),s.range)+(s.range<40?t('portSmall'):'.');
+  const isFav=favs.includes(port.id);$('star').setAttribute('aria-pressed',isFav);$('star').textContent=isFav?t('saved'):t('save');
+  $('star').title=isFav?t('unsaveTitle'):t('saveTitle');
   $('favs').innerHTML=favs.map(f=>INDEX.find(x=>x.id===f)).map(s=>`<button class="chip" data-id="${esc(s.id)}" aria-pressed="${s.id===port.id}">${esc(s.name)}</button>`).join('');
-  $('note').textContent=(port.datum==='LAT'?'Heights in cm above chart datum (lowest astronomical tide), as in DMI\'s west coast tables. The dashed line is mean sea level. ':'Heights in cm above or below mean sea level (the dashed line), as in DMI\'s tables. ')+
-   `Times include summer time. Daylight times are approximate (±10 min). Wind and air pressure can move the water level by a metre or more in a storm, so the table shows the expected level only. Activity windows are rules of thumb. On the Wadden Sea, only walk out on the flats with a local guide or on marked routes, and check the wind forecast first. Source: DMI tide tables, station ${port.number}.`}
+  $('note').textContent=(port.datum==='LAT'?t('noteLAT'):t('noteMSL'))+t('noteRest',port.number)}
 
 function draw(){
   if(!port)return;const s=$('svg'),W=s.clientWidth,Hh=s.clientHeight;if(!W)return;
   const m={l:W<520?8:44,r:W<520?8:16,t:46,b:28},from=+day,to=+addDays(day,1),bot=Hh-m.b;
   const x=t=>m.l+(t-from)/(to-from)*(W-m.l-m.r),y=h=>m.t+(port.hi-h)/(port.hi-port.lo)*(bot-m.t);
-  if(!hasData(day)){s.innerHTML=`<rect x="${m.l}" y="${m.t}" width="${W-m.l-m.r}" height="${bot-m.t}" rx="12" fill="var(--card)"/><text x="${W/2}" y="${(m.t+bot)/2}" text-anchor="middle" font-size="16">No DMI data for this date</text>`;return}
+  if(!hasData(day)){s.innerHTML=`<rect x="${m.l}" y="${m.t}" width="${W-m.l-m.r}" height="${bot-m.t}" rx="12" fill="var(--card)"/><text x="${W/2}" y="${(m.t+bot)/2}" text-anchor="middle" font-size="16">${t('noData')}</text>`;return}
   const pts=[];for(let t=from;t<=to;t+=10*6e4){const v=level(t);if(v!=null)pts.push([x(t),y(v)])}
   const sn=sun(day);
   let g=`<defs><linearGradient id="w" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--sea)"/><stop offset="1" stop-color="var(--sea2)"/></linearGradient></defs>`;
@@ -268,7 +319,7 @@ function draw(){
   for(let i=0;i<=24;i+=W<520?6:3)g+=`<text x="${x(from+i*H)}" y="${Hh-8}" text-anchor="${i===0?'start':i===24?'end':'middle'}">${String(i%24).padStart(2,'0')}</text>`;
   g+=x(sn.set)-x(sn.rise)<130?`<text x="${(x(sn.rise)+x(sn.set))/2}" y="16" text-anchor="middle">☀ ${fmt(sn.rise)}–${fmt(sn.set)}</text>`:`<text x="${x(sn.rise)+4}" y="16">☀ ${fmt(sn.rise)}</text><text x="${x(sn.set)-4}" y="16" text-anchor="end">${fmt(sn.set)} ☾</text>`;
   for(const e of extremes(from,to)){const X=Math.min(Math.max(x(e.t),m.l+42),W-m.r-42),Y=y(e.h),up=e.hi||Y+44>bot;
-    g+=`<circle cx="${x(e.t)}" cy="${Y}" r="4" fill="var(--bg)" stroke="var(--sea)" stroke-width="2"/><text x="${X}" y="${up?Y-28:Y+22}" text-anchor="middle" font-weight="700" font-size="15">${e.hi?'High':'Low'} ${fmt(e.t)}</text><text x="${X}" y="${up?Y-11:Y+39}" text-anchor="middle" fill="var(--mute)">${cm(e.h)}</text>`}
+    g+=`<circle cx="${x(e.t)}" cy="${Y}" r="4" fill="var(--bg)" stroke="var(--sea)" stroke-width="2"/><text x="${X}" y="${up?Y-28:Y+22}" text-anchor="middle" font-weight="700" font-size="15">${e.hi?t('high'):t('low')} ${fmt(e.t)}</text><text x="${X}" y="${up?Y-11:Y+39}" text-anchor="middle" fill="var(--mute)">${cm(e.h)}</text>`}
   const now=Date.now(),lv=level(now);
   if(now>=from&&now<to&&lv!=null){const X=x(now);g+=`<line x1="${X}" x2="${X}" y1="22" y2="${bot}" stroke="var(--acc)" stroke-width="2"/><circle cx="${X}" cy="${y(lv)}" r="6" fill="var(--acc)" stroke="#fff" stroke-width="2"/>`}
   s.innerHTML=g}
@@ -277,34 +328,34 @@ const windows=(list,before,after,sn)=>list.map(e=>({e,a:Math.max(e.t-before*H,sn
 
 function panels(){
   const from=+day,to=+addDays(day,1),sn=sun(day),now=Date.now(),lv=level(now);
-  $('dayname').textContent=(+day===+startOfDay(new Date())?'Today, ':'')+dname(day);
+  $('dayname').textContent=+day===+startOfDay(new Date())?t('todayPrefix')+dname(day).replace(/^./,c=>lang==='da'?c.toLowerCase():c):dname(day);
   $('date').value=iso(day);$('date').min=iso(new Date(port.ext[0].t));$('date').max=iso(new Date(port.ext[port.ext.length-1].t));
-  if(lv==null)$('now').innerHTML=`<p>Right now in ${esc(port.name)}</p><div class="big">–</div><p>DMI's table covers ${short(new Date(port.ext[0].t))} to ${short(new Date(port.ext[port.ext.length-1].t))}.</p>`;
+  if(lv==null)$('now').innerHTML=`<p>${esc(t('rightNow',port.name))}</p><div class="big">–</div><p>${esc(t('covers',short(new Date(port.ext[0].t)),short(new Date(port.ext[port.ext.length-1].t))))}</p>`;
   else{const all=extremes(now-H,now+30*H),nh=all.find(e=>e.hi&&e.t>now),nl=all.find(e=>!e.hi&&e.t>now),rising=level(now+6e5)>lv;
-    $('now').innerHTML=`<p>Right now in ${esc(port.name)}</p><div class="big">${cm(lv)}</div><p>${rising?'↑ Rising':'↓ Falling'}</p>
-     <div class="next"><div><small>Next high</small><span>${nh?fmt(nh.t):'–'}</span></div><div><small>Next low</small><span>${nl?fmt(nl.t):'–'}</span></div></div>`}
-  if(!hasData(day)){$('acts').innerHTML='<div class="act"><h3>No tide data for this date</h3><p>Pick a date inside the DMI table.</p></div>';return}
+    $('now').innerHTML=`<p>${esc(t('rightNow',port.name))}</p><div class="big">${cm(lv)}</div><p>${rising?t('rising'):t('falling')}</p>
+     <div class="next"><div><small>${t('nextHigh')}</small><span>${nh?fmt(nh.t):'–'}</span></div><div><small>${t('nextLow')}</small><span>${nl?fmt(nl.t):'–'}</span></div></div>`}
+  if(!hasData(day)){$('acts').innerHTML=`<div class="act"><h3>${t('noDataTitle')}</h3><p>${t('noDataText')}</p></div>`;return}
   const ex=extremes(from,to),lows=ex.filter(e=>!e.hi),highs=ex.filter(e=>e.hi),small=port.a<20;
   const lw=windows(lows,2,1.5,sn),hw=windows(highs,1.5,1.5,sn),extra=lows.some(e=>e.h<port.mlws);
-  const span=w=>w.length?w.map(x=>`<span style="white-space:nowrap">${fmt(x.a)}–${fmt(x.b)}</span>`).join(', '):'None in daylight';
+  const span=w=>w.length?w.map(x=>`<span style="white-space:nowrap">${fmt(x.a)}–${fmt(x.b)}</span>`).join(', '):t('noneDaylight');
   const acts=small?[
-   {t:'Winter swim',w:`${fmt(sn.rise)}–${fmt(sn.set)}`,tag:'Any time in daylight',p:'The tide here is only a few centimetres. Check the wind instead: onshore wind raises the water, offshore wind lowers it.'},
-   {t:'Oyster picking',w:'Not tide dependent',tag:'Small tide',p:'Oysters you can walk out to are mainly on the Wadden Sea and in the Limfjord.'},
-   {t:'Shore walk',w:`${fmt(sn.rise)}–${fmt(sn.set)}`,tag:'Any time in daylight',p:'The tide won\'t cut off your path here, but strong wind can.'}]:[
-   {t:'Winter swim',w:span(hw),tag:hw.length?'Deep water':'Dark',p:'Around high water you need to walk out less, and the current is weakest.'},
-   {t:'Oyster picking',w:span(lw),tag:extra?'Extra low: spring tide':'Low water',hot:extra,p:'Start about 2 hours before low water. Spring tides uncover the most beds.'},
-   {t:'Tidal flat walk',w:span(lw),tag:'Turn back in time',p:lw.length?`Be back on shore by ${fmt(lw[0].b)}.`+(lw[0].b<lw[0].e.t+1.5*H?' It gets dark then.':'')+' The water comes back faster than you can walk.':'No safe daylight window this day.'}];
+   {t:t('swim'),w:`${fmt(sn.rise)}–${fmt(sn.set)}`,tag:t('anyDaylight'),p:t('swimSmall')},
+   {t:t('oyster'),w:t('notTide'),tag:t('smallTag'),p:t('oysterSmall')},
+   {t:t('shore'),w:`${fmt(sn.rise)}–${fmt(sn.set)}`,tag:t('anyDaylight'),p:t('shoreSmall')}]:[
+   {t:t('swim'),w:span(hw),tag:hw.length?t('deep'):t('dark'),p:t('swimText')},
+   {t:t('oyster'),w:span(lw),tag:extra?t('extra'):t('lowTag'),hot:extra,p:t('oysterText')},
+   {t:t('flat'),w:span(lw),tag:t('turnBack'),p:lw.length?t('backBy',fmt(lw[0].b))+(lw[0].b<lw[0].e.t+1.5*H?t('getsDark'):'')+t('waterBack'):t('noSafe')}];
   $('acts').innerHTML=acts.map(a=>`<div class="act"><span class="tag${a.hot?' hot':''}">${esc(a.tag)}</span><h3>${a.t}</h3><div class="win">${a.w}</div><p>${a.p}</p></div>`).join('')}
 
 function week(){
   let rows='';
-  $('weektitle').textContent=+weekStart===+startOfDay(new Date())?'Next 7 days':'7 days from '+dname(weekStart,{weekday:'short',day:'numeric',month:'short'});
+  $('weektitle').textContent=+weekStart===+startOfDay(new Date())?t('next7'):t('from7',dname(weekStart,{weekday:'short',day:'numeric',month:'short'}).replace(/^./,c=>lang==='da'?c.toLowerCase():c));
   for(let i=0;i<7;i++){const d=addDays(weekStart,i),sn=sun(d),we=d.getDay()%6===0;
     const head=`<tr class="row${+d===+day?' sel':''}${we?' we':''}" data-d="${iso(d)}"><td><b>${dname(d,{weekday:'short',day:'numeric',month:'short'})}</b></td><td class="hide-s">${fmt(sn.rise)}–${fmt(sn.set)}</td>`;
-    if(!hasData(d)){rows+=head+'<td colspan="3">No data</td></tr>';continue}
+    if(!hasData(d)){rows+=head+`<td colspan="3">${t('noDataRow')}</td></tr>`;continue}
     const ex=extremes(+d,+addDays(d,1)),lo=ex.filter(e=>!e.hi),hi=ex.filter(e=>e.hi);
     const rel=lo.length&&hi.length?(Math.max(...hi.map(e=>e.h))-Math.min(...lo.map(e=>e.h)))/(2*port.a):1;
-    const kind=port.a<20?'':rel>1.12?'<span class="tag hot">Spring</span>':rel<0.88?'<span class="tag">Neap</span>':'';
+    const kind=port.a<20?'':rel>1.12?`<span class="tag hot">${t('spring')}</span>`:rel<0.88?`<span class="tag">${t('neap')}</span>`:'';
     const list=a=>a.map(e=>`${fmt(e.t)} <small>${cm(e.h)}</small>`).join('<br>');
     rows+=head+`<td class="lo">${list(lo)}</td><td>${list(hi)}</td><td>${kind}</td></tr>`}
   $('week').innerHTML=rows}
@@ -320,9 +371,10 @@ $('open').onclick=()=>togglePicker($('picker').hidden);
   const root=document.documentElement,modes=['auto','light','dark'];
   let mode='auto';try{mode=localStorage.getItem('tide-theme')||'auto'}catch(e){}
   const apply=()=>{if(mode==='auto')root.removeAttribute('data-tide');else root.setAttribute('data-tide',mode);
-    $('theme').textContent={auto:'◐ Auto',light:'☀ Light',dark:'☾ Dark'}[mode];if(port)draw()};
+    $('theme').textContent={auto:t('themeAuto'),light:t('themeLight'),dark:t('themeDark')}[mode];if(port)draw()};
   $('theme').onclick=()=>{mode=modes[(modes.indexOf(mode)+1)%3];try{localStorage.setItem('tide-theme',mode)}catch(e){}apply()};
-  apply()}
+  apply();
+  $('lang').onclick=()=>{lang=lang==='da'?'en':'da';try{localStorage.setItem('tide-lang',lang)}catch(e){}applyStatic();apply();render();if(!$('picker').hidden)listPlaces();markMap()}}
 $('search').addEventListener('input',listPlaces);
 $('star').onclick=()=>{favs=favs.includes(port.id)?favs.filter(f=>f!==port.id):[...favs,port.id];saveFavs();renderHead()};
 $('week').addEventListener('click',e=>{const r=e.target.closest('[data-d]');if(!r)return;const[y,mo,da]=r.dataset.d.split('-');setDay(new Date(y,mo-1,da))});
@@ -333,6 +385,7 @@ $('today').onclick=()=>setDay(new Date(),true);
 $('weekend').onclick=()=>{const base=day<startOfDay(new Date())?startOfDay(new Date()):day,dw=base.getDay();setDay(addDays(base,dw===0?-1:(6-dw)%7),true)};
 const ro=new ResizeObserver(draw);ro.observe($('fig'));
 setInterval(()=>{if(port){draw();panels()}},60000);
+applyStatic();
 start();
 }
 </script>
